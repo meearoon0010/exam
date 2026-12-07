@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EPS-TOPIK Model Exam</title><link rel="stylesheet" href="style.css"></head><body><div class="w">
+<nav><a class="o" href="index.html">📖 Dictionary</a><a href="exam.html">📝 Model Exam</a></nav>
+<div id="app"></div></div><script>
+const C='①②③④',A={};let X,part='intro',t0,tm;const $=document.getElementById('app'),E=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+fetch('exam.json').then(r=>r.json()).then(d=>{X=d;intro()}).catch(()=>$.textContent='Open via a web server / GitHub Pages (needs exam.json).');
+function intro(){$.innerHTML=`<div class="card"><h2>EPS-TOPIK Model Test</h2><p>20 Reading + 20 Listening questions, built from EPS-TOPIK Standard Textbook 1 (Units 25–30). Pick an answer for every question, then submit.</p><div class="row"><button onclick="start('reading')">Start Reading (20)</button><button onclick="start('listening')">Start Listening (20)</button></div><div id="res"></div></div>`;res()}
+function start(p){part=p;t0=Date.now();clearInterval(tm);render(false)}
+const items=p=>p=='reading'?X.reading.map(q=>({...q})):X.listening.flatMap(s=>s.qs.map(q=>({...q,set:s})));
+function qhtml(q,i,done){const k=part+i;return `<div class="card"><b>${i+1}. ${E(q.ins)}</b>${q.stem?`<div class="pass">${E(q.stem)}</div>`:''}${q.ch.map((c,j)=>{let cl=A[k]==j+1?'sel':'';if(done)cl=(j+1==q.a?'ok':(A[k]==j+1?'no':''));return `<button class="opt ${cl}" ${done?'disabled':`onclick="pick('${k}',${j+1})"`}>${C[j]} ${E(c)}</button>`}).join('')}${done&&q.set&&q.set.script&&(i%5==4)?`<details><summary>Script (듣기지문) – ${E(q.set.src)}</summary><pre>${E(q.set.script)}</pre></details>`:''}${done?`<div class="m">${A[k]==q.a?'✅ Correct':'❌ Answer: '+C[q.a-1]} · ${E(q.src||q.set.src)}</div>`:''}</div>`}
+function render(done){const I=items(part);let h=`<h3>${part=='reading'?'Reading':'Listening'} <span class="m" id="clk"></span></h3>`;
+if(part=='listening'&&!done){h+=''}
+I.forEach((q,i)=>{if(part=='listening'&&i%5==0)h+=`<div class="card"><b>Set ${q.set.set} · Questions ${i+1}–${i+5}</b><audio controls preload="none" src="${q.set.audio}"></audio><div class="m">Play the audio; it reads all 5 questions in order (replay allowed).</div></div>`;h+=qhtml(q,i,done)});
+h+=done?'<button onclick="intro()">Back</button>':`<div class="row"><button onclick="submit()">Submit</button><button class="o" onclick="intro()">Cancel</button></div>`;$.innerHTML=h;if(!done){clearInterval(tm);tm=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000),e=document.getElementById('clk');if(e)e.textContent=`⏱ ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`},1000)}}
+function pick(k,v){A[k]=v;const y=scrollY;render(false);scrollTo(0,y)}
+function submit(){clearInterval(tm);const I=items(part);const sc=I.filter((q,i)=>A[part+i]==q.a).length;(JSON.parse(localStorage.sc||'{}'))[part];const o=JSON.parse(localStorage.sc||'{}');o[part]=sc;localStorage.sc=JSON.stringify(o);render(true);$.insertAdjacentHTML('afterbegin',`<div class="card"><h2>Score: ${sc} / 20 (${sc*5} pts)</h2></div>`)}
+function res(){const o=JSON.parse(localStorage.sc||'{}');document.getElementById('res').innerHTML=Object.keys(o).map(k=>`<p class="m">Last ${k}: ${o[k]}/20</p>`).join('')}
+</script></body></html>
