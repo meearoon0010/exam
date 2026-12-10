@@ -11,7 +11,7 @@
 <div id="g" class="grid"></div></div><div id="zoom"><img id="zi"></div>
 <script>
 let P=[];const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-fetch('pictures.json').then(r=>r.json()).then(d=>{P=d;[...new Set(P.map(p=>p.topic).filter(Boolean))].forEach(t=>$('t').insertAdjacentHTML('beforeend',`<option>${E(t)}</option>`));go()}).catch(()=>$('g').textContent='Open via a web server / GitHub Pages (needs pictures.json).');
+{const u=new URLSearchParams(location.search).get('q');if(u)$('q').value=u}fetch('pictures.json').then(r=>r.json()).then(d=>{P=d;[...new Set(P.map(p=>p.topic).filter(Boolean))].forEach(t=>$('t').insertAdjacentHTML('beforeend',`<option>${E(t)}</option>`));go()}).catch(()=>$('g').textContent='Open via a web server / GitHub Pages (needs pictures.json).');
 const spk=t=>{const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)};
 function go(){const q=$('q').value.trim().toLowerCase(),b=$('b').value,t=$('t').value,k=$('k').value;
 const L=P.filter(p=>(b=='0'||p.bk==b)&&(!t||p.topic==t)&&(!k||(k=='verb'&&(p.type||'verb')=='verb')||(k=='noun'&&p.type=='noun')||p.cat==k)&&(!q||p.verbs.some(v=>(v.ko+' '+v.en+' '+v.ne).toLowerCase().includes(q))));
