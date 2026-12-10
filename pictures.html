@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pictures — EPS-TOPIK</title><link rel="stylesheet" href="style.css">
+<style>.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}.pc{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:8px;display:flex;flex-direction:column}
+.pc .im{background:var(--bg);border-radius:8px;text-align:center;padding:4px;cursor:zoom-in}.pc .im img{max-width:100%;max-height:150px}
+.vb{border-top:1px dashed var(--b);margin-top:6px;padding-top:4px}.vb .k{font-weight:700;color:var(--p);font-size:1.05em;display:flex;gap:6px;align-items:center;justify-content:space-between}
+.vb .e{font-size:.9em}.vb .n{font-size:.92em;color:var(--no)}.ref{font-size:.72em;color:var(--m);text-align:right;margin-top:auto;padding-top:4px}
+.pc.wide{grid-column:1/-1}.pc.wide .im img{max-height:440px}.pc.wide .vbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0 14px}.sp{padding:2px 8px;font-size:.9em}#zoom{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;z-index:9}#zoom img{max-width:92vw;max-height:88vh;background:#fff;border-radius:10px}</style></head><body><div class="w">
+<nav><a class="o" href="index.html">📖 Dictionary</a><a href="pictures.html">🖼 Pictures</a><a class="o" href="exam.html">📝 Model Exam</a></nav>
+<h2 style="margin:6px 0">Picture Verbs · तस्बिरसहित क्रिया</h2>
+<input id="q" placeholder="Search Korean / English / नेपाली…">
+<div class="row" style="margin:8px 0"><select id="b" style="width:auto"><option value="0">Both textbooks</option><option value="1">Textbook 1 — Daily life</option><option value="2">Textbook 2 — Workplace</option></select><select id="t" style="width:auto;max-width:100%"><option value="">All topics</option></select><span class="m" id="cnt"></span></div>
+<div id="g" class="grid"></div></div><div id="zoom"><img id="zi"></div>
+<script>
+let P=[];const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+fetch('pictures.json').then(r=>r.json()).then(d=>{P=d;[...new Set(P.map(p=>p.topic).filter(Boolean))].forEach(t=>$('t').insertAdjacentHTML('beforeend',`<option>${E(t)}</option>`));go()}).catch(()=>$('g').textContent='Open via a web server / GitHub Pages (needs pictures.json).');
+const spk=t=>{const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)};
+function go(){const q=$('q').value.trim().toLowerCase(),b=$('b').value,t=$('t').value;
+const L=P.filter(p=>(b=='0'||p.bk==b)&&(!t||p.topic==t)&&(!q||p.verbs.some(v=>(v.ko+' '+v.en+' '+v.ne).toLowerCase().includes(q))));
+$('cnt').textContent=L.length+' pictures';
+$('g').innerHTML=L.map(p=>`<div class="pc${p.wide?' wide':''}"><div class="im" data-z="${E(p.img)}"><img src="${E(p.img)}" loading="lazy" alt=""></div><div class="vbs">${p.verbs.map(v=>`<div class="vb"><div class="k"><span>${E(v.ko)}</span><button class="o sp" data-s="${E(v.ko.split('/')[0])}">🔊</button></div><div class="e">🇬🇧 ${E(v.en)}</div><div class="n">🇳🇵 ${E(v.ne)}</div></div>`).join('')}</div><div class="ref">Textbook ${p.bk} · p.${p.pg}</div></div>`).join('')}
+$('q').oninput=go;$('b').onchange=go;$('t').onchange=go;
+$('g').onclick=e=>{const s=e.target.closest('[data-s]'),z=e.target.closest('[data-z]');if(s)spk(s.dataset.s);else if(z){$('zi').src=z.dataset.z;$('zoom').style.display='flex'}};
+$('zoom').onclick=()=>$('zoom').style.display='none';
+</script></body></html>
