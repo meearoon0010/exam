@@ -1,0 +1,27 @@
+HOW TO PUT THIS SITE ON GITHUB (GitHub Pages)
+
+1) UNZIP first. You must upload the files inside the zip, not the .zip itself.
+   After unzipping you should see these files:
+   index.html, pictures.html, exam.html, style.css,
+   words.json, pictures.json, thumbs.json, exam.json,
+   and a folder named "audio" (4 mp3 files).
+   Total: 12 files.
+
+2) On github.com: click "+" > New repository. Give it a name, set it to Public, click Create.
+
+3) In the new repository click "uploading an existing file"
+   (or Add file > Upload files).
+   Drag ALL the unzipped files AND the "audio" folder into the page.
+   Wait until every file shows as uploaded, then click "Commit changes".
+
+4) Settings > Pages > "Build and deployment":
+   Source = "Deploy from a branch", Branch = main, Folder = / (root) > Save.
+   After 1-2 minutes your site is at:  https://YOUR-NAME.github.io/REPOSITORY-NAME/
+
+UPDATING AN OLD SITE
+ - If your old repository has a folder called "pics" you can delete it
+   (open the folder > ... menu > Delete directory). It is no longer used.
+ - Upload the new files with the same names; GitHub replaces the old ones.
+ - IMPORTANT: for pictures to show you need ALL of these updated together:
+   index.html, pictures.html, pictures.json, thumbs.json, words.json, style.css.
+ - Hard-refresh the page after it updates (on phone: close the tab and reopen).
